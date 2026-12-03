@@ -12,6 +12,7 @@ import { errorView, notFoundView, projectView } from "./views/project";
 const app = document.getElementById("app")!;
 let site: Site | null = null;
 let homeScroll = 0; // where the visitor was on the home page, restored on "back"
+let pendingSection: string | null = null; // a home section to show once the home page is drawn
 let lastRoute = "";
 
 async function loadSite(): Promise<Site> {
@@ -71,14 +72,22 @@ function render(): void {
 
   app.replaceChildren(...shell(site, view));
 
-  if (r.kind === "home") {
-    scrollTo(0, lastRoute.startsWith("p:") ? homeScroll : 0);
+  const section = r.kind === "home" && pendingSection ? document.getElementById(pendingSection) : null;
+  pendingSection = null;
+  if (section) {
+    showSection(section, "auto"); // arrived from a project page via "Projects" or "About"
   } else {
-    scrollTo(0, 0);
+    scrollTo(0, r.kind === "home" && lastRoute.startsWith("p:") ? homeScroll : 0);
+    // Move focus to the new page title for keyboard and screen-reader users (not on first load).
+    if (lastRoute) app.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
   }
-  // Move focus to the new page title for keyboard and screen-reader users (not on first load).
-  if (lastRoute) app.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
   lastRoute = key;
+}
+
+function showSection(el: HTMLElement, behavior: ScrollBehavior): void {
+  el.scrollIntoView({ behavior, block: "start" });
+  el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
 }
 
 /** In-page links ("Projects", "About") scroll instead of changing the hash route. */
@@ -87,24 +96,19 @@ document.addEventListener("click", (e) => {
   if (!a) return;
   const target = a.dataset.scroll!;
   e.preventDefault();
-  const go = (): void => {
-    if (target === "top") {
-      scrollTo({ top: 0, behavior: smooth() });
-      return;
-    }
-    const el = document.getElementById(target);
-    if (!el) return;
-    el.scrollIntoView({ behavior: smooth(), block: "start" });
-    el.setAttribute("tabindex", "-1");
-    el.focus({ preventScroll: true });
-  };
-  // A section on this page: scroll to it. A home section seen from a project page: go home first.
-  if (target === "top" || document.getElementById(target) || route(location.hash).kind === "home") {
-    go();
-  } else {
-    location.hash = "#/";
-    requestAnimationFrame(go);
+  const el = target === "top" ? null : document.getElementById(target);
+  const onHome = route(location.hash).kind === "home";
+
+  // On the home page, or a section that exists on this page: just scroll.
+  if (onHome || el) {
+    if (el) showSection(el, smooth());
+    else scrollTo({ top: 0, behavior: smooth() });
+    return;
   }
+  // From a project page: go home first; render() then shows the section (or the top for the logo).
+  if (target === "top") homeScroll = 0;
+  else pendingSection = target;
+  location.hash = "#/";
 });
 
 const smooth = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");

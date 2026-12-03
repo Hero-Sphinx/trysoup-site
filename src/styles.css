@@ -527,6 +527,13 @@ select {
 /* ==========================================================================
    Home: hero
    ========================================================================== */
+/* A soft, static glow behind the top of the home page. Decorative only: no motion, no image. */
+.main:has(> .page--home) {
+  background-image:
+    radial-gradient(900px 460px at 12% -8%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(760px 420px at 96% 2%, color-mix(in srgb, var(--released-dot) 12%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
