@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Every project, what it does, who it is for and whether you can use it today." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Projects</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 14h24a12 12 0 0 1-24 0z' fill='%23e8590c'/%3E%3Cpath d='M11 4c-2 2 2 4 0 6M16 3c-2 2 2 4 0 6M21 4c-2 2 2 4 0 6' stroke='%23e8590c' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script>
+      // Apply a saved theme before the first paint, so there is no flash.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#/" data-scroll="main">Skip to content</a>
+    <div id="app">
+      <div class="loading" role="status"><span class="loading__bar"></span><span class="visually-hidden">Loading</span></div>
+    </div>
+    <noscript><p class="noscript">This site needs JavaScript to show its projects.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
