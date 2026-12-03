@@ -272,7 +272,7 @@ select {
   min-width: 0;
   color: var(--text);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
 }
@@ -347,7 +347,7 @@ select {
   font-size: 0.92rem;
 }
 .footer__name {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 .footer__tagline {
@@ -553,12 +553,12 @@ select {
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 .hero__title {
   font-size: clamp(2rem, 4.6vw, 3.3rem);
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.08;
 }
@@ -586,7 +586,7 @@ select {
 }
 .glance__title {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-3);
@@ -594,7 +594,7 @@ select {
 .glance__lead {
   margin-top: 8px;
   font-size: 1.15rem;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.35;
 }
 .glance__lead strong {
@@ -677,7 +677,7 @@ select {
 .section-head h2,
 .about h2 {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 750;
+  font-weight: 600;
 }
 .section-head__sub {
   color: var(--text-3);
@@ -805,7 +805,7 @@ select {
   align-items: center;
   gap: 10px;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .group__count {
   padding: 0 9px;
@@ -859,7 +859,7 @@ select {
 }
 .card__flag {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent);
@@ -897,7 +897,7 @@ select {
 }
 .card__name {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .card__link {
   color: var(--text);
@@ -937,7 +937,7 @@ select {
   background: var(--bg-soft);
 }
 .card__label {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 .card__foot {
@@ -1066,7 +1066,7 @@ select {
 .detail__name {
   margin-top: 12px;
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 .detail__tagline {
@@ -1104,7 +1104,7 @@ select {
 }
 .detail__main h2 {
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 14px;
 }
 .detail__aside {
@@ -1114,7 +1114,7 @@ select {
 }
 .aside-title {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-3);
@@ -1136,7 +1136,7 @@ select {
 }
 .highlight__value {
   font-size: clamp(1.6rem, 3vw, 2rem);
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -1170,7 +1170,7 @@ select {
 }
 .feature__title {
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 .feature p {
