@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    name: Type check, tests, build and gate checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Gate checks in headless Chrome
+        run: npm run check
+        env:
+          BROWSER: /usr/bin/google-chrome
+      - run: npm run zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist.zip
